@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games - Winner's Circle</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="/" class="logo">WINNER'S CIRCLE</a>
+        <div class="nav-links">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/games.html" class="nav-link">Games</a>
+          <a href="/about.html" class="nav-link">About</a>
+          <a href="/contact.html" class="nav-link">Contact</a>
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+          <div id="authButtons">
+            <a href="/login.html" class="btn btn-secondary">Login</a>
+            <a href="/signup.html" class="btn btn-primary">Sign Up</a>
+          </div>
+          <div id="userButtons" style="display: none;">
+            <a href="/dashboard.html" class="btn btn-secondary">Dashboard</a>
+            <button id="logoutBtn" class="btn btn-primary">Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="games-page">
+      <div class="container">
+        <h1 class="page-title">Play & Win</h1>
+
+        <div class="featured-game">
+          <h2 class="section-title">Spin Wheel</h2>
+          <div class="spin-wheel-container">
+            <div class="wheel-wrapper">
+              <svg class="spin-wheel" viewBox="0 0 400 400" id="wheelSvg">
+                <circle cx="200" cy="200" r="190" fill="none" stroke="#FFD700" stroke-width="4"/>
+                <g id="wheelSegments">
+                  <path d="M 200,200 L 200,10 A 190,190 0 0,1 364.85,105.36 Z" fill="#1a1a2e" stroke="#FFD700" stroke-width="2"/>
+                  <path d="M 200,200 L 364.85,105.36 A 190,190 0 0,1 364.85,294.64 Z" fill="#16213e" stroke="#FFD700" stroke-width="2"/>
+                  <path d="M 200,200 L 364.85,294.64 A 190,190 0 0,1 200,390 Z" fill="#0f3460" stroke="#FFD700" stroke-width="2"/>
+                  <path d="M 200,200 L 200,390 A 190,190 0 0,1 35.15,294.64 Z" fill="#1a1a2e" stroke="#FFD700" stroke-width="2"/>
+                  <path d="M 200,200 L 35.15,294.64 A 190,190 0 0,1 35.15,105.36 Z" fill="#16213e" stroke="#FFD700" stroke-width="2"/>
+                  <path d="M 200,200 L 35.15,105.36 A 190,190 0 0,1 200,10 Z" fill="#0f3460" stroke="#FFD700" stroke-width="2"/>
+
+                  <text x="200" y="50" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">100x</text>
+                  <text x="320" y="140" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">50x</text>
+                  <text x="320" y="270" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">25x</text>
+                  <text x="200" y="360" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">10x</text>
+                  <text x="80" y="270" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">5x</text>
+                  <text x="80" y="140" text-anchor="middle" fill="#FFD700" font-size="24" font-weight="bold">2x</text>
+                </g>
+                <circle cx="200" cy="200" r="20" fill="#FFD700"/>
+                <circle cx="200" cy="200" r="10" fill="#1a1a2e"/>
+              </svg>
+              <div class="wheel-pointer"></div>
+            </div>
+
+            <div class="spin-controls">
+              <div class="bet-controls">
+                <label for="betAmount" class="form-label">Bet Amount</label>
+                <input
+                  type="number"
+                  id="betAmount"
+                  class="form-input"
+                  value="10"
+                  min="1"
+                  max="50"
+                  step="1"
+                />
+              </div>
+              <button id="spinBtn" class="btn btn-primary btn-large">SPIN ($<span id="currentBet">10</span>)</button>
+              <p class="spin-info">Login to play and win real rewards!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="other-games-section">
+          <h2 class="section-title">More Games</h2>
+          <div class="games-grid">
+            <div class="game-card">
+              <div class="game-icon">🎰</div>
+              <h3 class="game-name">Lucky Slots</h3>
+              <p class="game-description">Classic slots with massive jackpots</p>
+              <span class="game-status">Coming Soon</span>
+            </div>
+            <div class="game-card">
+              <div class="game-icon">🃏</div>
+              <h3 class="game-name">Card Master</h3>
+              <p class="game-description">Test your luck with card games</p>
+              <span class="game-status">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/js/games.js"></script>
+  </body>
+</html>
